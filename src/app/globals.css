@@ -1,0 +1,467 @@
+@import "tailwindcss";
+
+/* ───────────────────── House Mattas — design tokens ─────────────────────
+   Navy and amber are sampled directly from the client's logo.            */
+@theme {
+  --color-navy: #183362;
+  --color-navy-deep: #0d1d3a;
+  --color-navy-soft: #2a4a82;
+  --color-amber: #fea503;
+  --color-amber-soft: #ffc65a;
+  --color-amber-ink: #8a5800; /* amber for text on light grounds — AA */
+  --color-paper: #f8f5ee;
+  --color-linen: #efe8da;
+  --color-ink: #16203a;
+  --color-muted: #5a6274;
+
+  --font-serif: var(--font-garamond), "EB Garamond", Garamond, Georgia, serif;
+  --font-sans: var(--font-mulish), "Mulish", system-ui, sans-serif;
+
+  --ease-classic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  font-feature-settings: "kern", "liga";
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-navy-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+[id] {
+  scroll-margin-top: 96px;
+}
+
+@layer components {
+  /* ───────── Typography ───────── */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+  }
+
+  .smallcaps {
+    font-family: var(--font-serif);
+    font-variant: small-caps;
+    letter-spacing: 0.08em;
+  }
+
+  .numeral {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-variant-numeric: oldstyle-nums;
+  }
+
+  /* Editorial drop cap for opening paragraphs */
+  .dropcap::first-letter {
+    float: left;
+    font-family: var(--font-serif);
+    font-size: 4.6em;
+    line-height: 0.82;
+    padding: 0.06em 0.12em 0 0;
+    color: var(--color-navy);
+  }
+
+  /* Ornamental rule: hairline · diamond · hairline */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--color-amber);
+  }
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  .diamond {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    background: var(--color-amber);
+    flex-shrink: 0;
+  }
+
+  /* ───────── Buttons ───────── */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-height: 52px;
+    padding: 0 1.75rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    overflow: hidden;
+    isolation: isolate;
+    white-space: nowrap;
+    transition:
+      color 0.45s var(--ease-classic),
+      border-color 0.45s var(--ease-classic),
+      background-color 0.45s var(--ease-classic);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.55s var(--ease-classic);
+  }
+  .btn:hover::before {
+    transform: scaleY(1);
+  }
+  .btn svg {
+    transition: transform 0.45s var(--ease-classic);
+  }
+  .btn:hover svg:last-child {
+    transform: translateX(4px);
+  }
+
+  .btn-amber {
+    background: var(--color-amber);
+    color: var(--color-navy-deep);
+  }
+  .btn-amber::before {
+    background: var(--color-paper);
+  }
+
+  .btn-navy {
+    background: var(--color-navy);
+    color: var(--color-paper);
+  }
+  .btn-navy::before {
+    background: var(--color-navy-deep);
+  }
+  .btn-navy:hover {
+    color: var(--color-amber);
+  }
+
+  .btn-line-light {
+    border: 1px solid rgb(248 245 238 / 0.5);
+    color: var(--color-paper);
+  }
+  .btn-line-light::before {
+    background: var(--color-paper);
+  }
+  .btn-line-light:hover {
+    color: var(--color-navy-deep);
+    border-color: var(--color-paper);
+  }
+
+  .btn-line {
+    border: 1px solid var(--color-navy);
+    color: var(--color-navy);
+  }
+  .btn-line::before {
+    background: var(--color-navy);
+  }
+  .btn-line:hover {
+    color: var(--color-paper);
+  }
+
+  .link-line {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .link-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left;
+    transform: scaleX(var(--rest, 0.3));
+    transition: transform 0.6s var(--ease-classic);
+  }
+  .link-line:hover::after,
+  .link-line[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Framed image: a fine inset border, like a mounted print */
+  .frame {
+    position: relative;
+  }
+  .frame::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    z-index: 3;
+    border: 1px solid rgb(248 245 238 / 0.55);
+    pointer-events: none;
+  }
+
+  /* Form fields */
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgb(22 32 58 / 0.22);
+    padding: 0.85rem 0;
+    font-size: 1rem;
+    color: var(--color-ink);
+    border-radius: 0;
+    transition: border-color 0.4s var(--ease-classic);
+  }
+  .field::placeholder {
+    color: rgb(22 32 58 / 0.42);
+  }
+  .field:focus {
+    outline: none;
+    border-bottom-color: var(--color-navy);
+  }
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23183362' stroke-width='1.3'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 2px center;
+    padding-right: 1.5rem;
+  }
+}
+
+/* ───────────────────────── Motion ───────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1.1s var(--ease-classic),
+    transform 1.1s var(--ease-classic);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Image unveils as a paper panel slides away */
+.unveil {
+  overflow: hidden; /* position comes from the utility class on the element */
+}
+.unveil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--mask, var(--color-paper));
+  transform-origin: right;
+  transition: transform 1.4s var(--ease-classic);
+  transition-delay: var(--d, 0ms);
+  pointer-events: none;
+}
+.unveil.is-in::after {
+  transform: scaleX(0);
+}
+.unveil img {
+  transform: scale(1.1);
+  transition: transform 2.2s var(--ease-classic);
+  transition-delay: var(--d, 0ms);
+}
+.unveil.is-in img {
+  transform: none;
+}
+
+.rule-grow {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease-classic);
+  transition-delay: var(--d, 0ms);
+}
+.is-in .rule-grow,
+.rule-grow.is-in {
+  transform: scaleX(1);
+}
+
+/* Hero: headline lines rise into place */
+.rise > span {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+}
+.rise > span > span {
+  display: block;
+  transform: translateY(105%);
+  animation: rise 1.3s var(--ease-classic) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise {
+  to {
+    transform: none;
+  }
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 1.1s var(--ease-classic) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Slow, almost imperceptible push-in on hero photography */
+.kenburns {
+  animation: kenburns 24s ease-out forwards;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Seal: brand promise set in a slowly turning ring */
+.spin-slow {
+  animation: spin 40s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.zoom {
+  overflow: hidden;
+}
+.zoom img {
+  transition: transform 1.6s var(--ease-classic);
+}
+.group:hover .zoom img,
+.zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* Audience ticker */
+.ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker 55s linear infinite;
+}
+.ticker:hover {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Opening curtain — runs once per full page load */
+.curtain {
+  animation: curtainOut 0.9s var(--ease-classic) 1.35s forwards;
+}
+.curtain .bar {
+  transform: scaleX(0);
+  animation: bar 1.1s var(--ease-classic) 0.15s forwards;
+}
+.curtain .mark {
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-classic) 0.05s forwards;
+}
+@keyframes bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes curtainOut {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+/* Subtle paper grain on dark panels */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Architectural hairline grid on navy panels */
+.blueprint {
+  background-image:
+    linear-gradient(rgb(248 245 238 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(248 245 238 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal,
+  .fade-up {
+    opacity: 1;
+    transform: none;
+  }
+  .unveil::after {
+    display: none;
+  }
+  .rise > span > span {
+    transform: none;
+  }
+}
